@@ -1,0 +1,48 @@
+[tidy]
+description = "Tidy Go module dependencies"
+run = "go mod tidy"
+
+[fmt]
+description = "Format Go code"
+run = "go fmt ./..."
+
+[vet]
+description = "Check Go code for potential issues"
+run = "go vet ./..."
+
+[arch-lint]
+description = "Check package dependencies and architecture rules"
+run = "go-arch-lint check"
+
+[lint]
+description = "Run golangci-lint"
+run = "golangci-lint run ./..."
+
+[all]
+description = "Run all checks and tests before considering work complete"
+# Run in order: cleanup and module changes must finish before checks and tests.
+run = [
+  { task = "clean" },
+  { task = "tidy" },
+  { task = "fmt" },
+  { task = "vet" },
+  { task = "deadcode" },
+  { task = "arch-lint" },
+  { task = "lint" },
+  { task = "test" },
+]
+
+[run]
+description = "Run the application for development"
+run = "go run ./cmd/..."
+
+[vendor]
+description = "Re-sync vendor after changing dependencies"
+run = ["go mod tidy", "go mod vendor"]
+
+[deps]
+description = "List direct dependencies and available updates; then use mise run vendor"
+run = [
+  "go mod tidy",
+  'go list -mod=readonly -u -m -f "{% raw %}{{if not .Indirect}}{{.}}{{end}}{% endraw %}" all',
+]

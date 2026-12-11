@@ -1,0 +1,20 @@
+[tools]
+python = "3.15.2"
+gh = "latest"
+antigravity-cli = "latest"
+
+[task_config]
+includes = [
+  "tasks/common",
+]
+
+[tasks.test]
+description = "Run unit and mise integration tests"
+run = "python -m unittest discover -s tests -p test_*.py"
+
+[tasks.all]
+description = "Run cleanup and all tests before considering work complete"
+run = [
+  { task = "clean" },
+  { task = "test" },
+]
