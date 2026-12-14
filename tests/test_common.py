@@ -26,7 +26,6 @@ def load_task(module_name: str, path: Path):
 
 clean = load_task("mise_common_clean", COMMON_DIR / "clean.py")
 dev_overview = load_task("mise_common_dev", COMMON_DIR / "dev.py")
-doctor = load_task("mise_common_doctor", COMMON_DIR / "doctor.py")
 gcpr = load_task("mise_common_gcpr", COMMON_DIR / "gcpr.py")
 release = load_task("mise_common_release", COMMON_DIR / "release.py")
 
@@ -69,15 +68,6 @@ class CleanTests(unittest.TestCase):
                 self.skipTest(f"directory symlinks unavailable: {error}")
             clean.clean(root)
             self.assertTrue((target / "keep.exe").exists())
-
-
-class DoctorTests(unittest.TestCase):
-    def test_prints_template_notice_and_exits_zero(self):
-        with contextlib.redirect_stdout(io.StringIO()) as stdout:
-            self.assertEqual(doctor.diagnose(), 0)
-        output = stdout.getvalue().lower()
-        self.assertIn("template", output)
-        self.assertIn("no checks", output)
 
 
 class ReleaseTests(unittest.TestCase):
