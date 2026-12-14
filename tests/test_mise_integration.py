@@ -15,7 +15,7 @@ TASKS_ROOT = REPO_ROOT / "tasks"
 COMMON_DIR = TASKS_ROOT / "common"
 GO_DIR = TASKS_ROOT / "go"
 
-EXPECTED_COMMON_TASKS = {"clean", "default", "dev", "doctor", "gcpr", "release"}
+EXPECTED_COMMON_TASKS = {"clean", "default", "dev", "gcpr", "release"}
 EXPECTED_GO_TASKS = {
     "all", "arch-lint", "deadcode", "deps", "fmt", "lint", "run", "test", "tidy",
     "vendor", "vet",
@@ -122,13 +122,6 @@ class MiseLoaderIntegrationTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertFalse(artifact.exists())
         self.assertTrue((COMMON_DIR / "clean.py").exists())
-
-    def test_remote_doctor_prints_template_notice(self):
-        consumer = self.base / "consumer"
-        self.write_consumer_config(consumer)
-        result = self.run_mise(["run", "doctor"], consumer)
-        self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("template", result.stdout.lower())
 
     def test_remote_dev_scans_consumer_dev_from_subdirectory(self):
         consumer = self.base / "consumer"

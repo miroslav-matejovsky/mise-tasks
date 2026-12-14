@@ -6,7 +6,7 @@ Remote Git task includes (`task_config.includes`).
 ## Task packs
 
 - [tasks/common](tasks/common/README.md): language-agnostic tasks (`default`, `clean`,
-  `dev`, `doctor`, `gcpr`, `release`).
+  `dev`, `gcpr`, `release`).
 - [tasks/go](tasks/go/README.md): Go tasks (`all`, `tidy`, `fmt`, `vet`, `deadcode`,
   `arch-lint`, `lint`, `test`, `run`, `vendor`, `deps`).
 
